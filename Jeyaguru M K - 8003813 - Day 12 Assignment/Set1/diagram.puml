@@ -1,0 +1,61 @@
+@startuml class_diagram
+skinparam classAttributeIconSize 0
+
+enum PolicyStatus {
+  DRAFT
+  ACTIVE
+  LAPSED
+  CANCELLED
+}
+
+interface Reportable {
+  + generateReport() : String
+}
+
+abstract class Policy {
+  - policyNumber : String
+  # holderName : String
+  # baseAmount : double
+  # status : PolicyStatus
+  + getPolicyNumber() : String
+  + setPolicyNumber(String) : void
+  + getStatus() : PolicyStatus
+  + setStatus(PolicyStatus) : void
+  + {abstract} calculatePremium() : double
+  + generateReport() : String
+}
+
+class MotorPolicy {
+  - vehicleAge : int
+  + calculatePremium() : double
+}
+
+class HealthPolicy {
+  - memberAge : int
+  - hasPreExistingConditions : boolean
+  + calculatePremium() : double
+}
+
+class TravelPolicy {
+  - tripDays : int
+  - isInternational : boolean
+  + calculatePremium() : double
+}
+
+class HomePolicy <<Task 5 Extension>> {
+  - propertyValue : double
+  + calculatePremium() : double
+}
+
+class InsuranceSystem {
+  + {static} main(String[]) : void
+}
+
+Reportable <|.. Policy
+Policy --> PolicyStatus
+Policy <|-- MotorPolicy
+Policy <|-- HealthPolicy
+Policy <|-- TravelPolicy
+Policy <|-- HomePolicy
+InsuranceSystem ..> Policy : manages
+@enduml

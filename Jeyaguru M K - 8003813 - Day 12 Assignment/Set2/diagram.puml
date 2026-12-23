@@ -1,0 +1,79 @@
+@startuml class_diagram
+skinparam classAttributeIconSize 0
+
+enum VehicleType {
+  BIKE
+  CAR
+  VAN
+  - dailyRate : double
+  + getDailyRate() : double
+}
+
+interface Insurable {
+  + calculateInsurance() : double
+  + getCoverageDetails() : String
+}
+
+abstract class Vehicle {
+  - registrationNumber : String
+  - model : String
+  - type : VehicleType
+  + getRegistrationNumber() : String
+  + setRegistrationNumber(String) : void
+  + {abstract} lateFee(int) : double
+}
+
+class Car {
+  - isLuxury : boolean
+  + lateFee(int) : double
+  + calculateInsurance() : double
+  + getCoverageDetails() : String
+}
+
+class Bike {
+  - engineCC : int
+  + lateFee(int) : double
+}
+
+class Van {
+  - cargoCapacityKg : double
+  + lateFee(int) : double
+  + calculateInsurance() : double
+  + getCoverageDetails() : String
+}
+
+class Customer {
+  - customerId : String
+  - name : String
+  - licenseNumber : String
+}
+
+class Rental {
+  - rentalId : String
+  - vehicle : Vehicle
+  - customer : Customer
+  - daysUsed : int
+  - lateDays : int
+  + calculateRentalAmount() : double
+}
+
+class BillingService {
+  + calculateTotalBill(Rental) : double
+}
+
+class ReceiptPrinter {
+  + printReceipt(Rental, BillingService) : void
+}
+
+Vehicle <|-- Car
+Vehicle <|-- Bike
+Vehicle <|-- Van
+Insurable <|.. Car
+Insurable <|.. Van
+Vehicle --> VehicleType
+Rental *-- Vehicle : HAS-A
+Rental *-- Customer : HAS-A
+BillingService ..> Rental : uses
+ReceiptPrinter ..> Rental : prints
+ReceiptPrinter ..> BillingService : uses
+@enduml
