@@ -1,0 +1,8 @@
+Error Summary
+Invalid amount format : 10
+Amount must be positive : 10
+
+Payment Mode Totals
+CASH : 632700.0
+UPI : 526800.0
+CARD : 640000.0
